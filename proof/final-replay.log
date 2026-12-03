@@ -1,0 +1,83 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+[PlaneCoordinates]
+'CurvedKP.Planes.Coordinates.split_preserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedKP.Planes.Coordinates.inner_head_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedKP.Planes.Coordinates.norm_sq_head_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedKP.Planes.Coordinates.align_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+[HyperbolicKernel]
+'CurvedKP.Planes.plane_kernel_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Mathlib.Analysis.SpecialFunctions.Arsinh] compiled pinned mathlib source into the project
+[HyperbolicArea]
+'CurvedKP.Planes.Hyperbolic.hyperboloid_laplace' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Mathlib.Algebra.MvPolynomial.Supported] compiled pinned mathlib source into the project
+[Mathlib.RingTheory.Derivation.Basic] compiled pinned mathlib source into the project
+[Mathlib.Algebra.MvPolynomial.Derivation] compiled pinned mathlib source into the project
+[Mathlib.Algebra.MvPolynomial.PDeriv] compiled pinned mathlib source into the project
+[HyperbolicMoments]
+'CurvedKP.Planes.Hyperbolic.timeCoord_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedKP.Planes.Hyperbolic.norm_lt_timeCoord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedKP.Planes.Hyperbolic.lorentz_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedKP.Planes.Hyperbolic.one_le_lorentz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedKP.Planes.Hyperbolic.freq_future' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedKP.Planes.Hyperbolic.freq_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedKP.Planes.Hyperbolic.wave_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedKP.Planes.Hyperbolic.wave_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedKP.Planes.Hyperbolic.mon_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedKP.Planes.Hyperbolic.mon_hybrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedKP.Planes.Hyperbolic.frequency_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+[HyperbolicBoundaries]
+'CurvedKP.Planes.Hyperbolic.lorentz_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedKP.Planes.Hyperbolic.sample_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Mathlib.Analysis.Complex.UpperHalfPlane.Basic] compiled pinned mathlib source into the project
+[Mathlib.Analysis.Complex.UpperHalfPlane.Topology] compiled pinned mathlib source into the project
+[Mathlib.Geometry.Euclidean.Inversion.Basic] compiled pinned mathlib source into the project
+[Mathlib.Analysis.Complex.UpperHalfPlane.Metric] compiled pinned mathlib source into the project
+[HyperbolicChart]
+'CurvedKP.Planes.Hyperbolic.fromUpper_preserving' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedKP.Planes.Hyperbolic.upper_lorentz' depends on axioms: [propext, Classical.choice, Quot.sound]
+[HyperbolicDividedDifference]
+'CurvedKP.Planes.hyperbolic_divided_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+[HyperbolicPolynomial]
+'CurvedKP.Planes.Hyperbolic.hyperbolic_smooth_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+[SphereTwoKernel]
+'CurvedKP.SphereTwo.sphere_two_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+[SphereTwoArea]
+'CurvedKP.Planes.area_pos_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+[SphereTwoHeight]
+'CurvedKP.Planes.height_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedKP.Planes.sphere_laplace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedKP.Planes.area_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedKP.Planes.height_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Mathlib.MeasureTheory.Constructions.UnitInterval] compiled pinned mathlib source into the project
+[SphereTwoExponential]
+'CurvedKP.Planes.spherical_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedKP.Planes.reading_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedKP.Planes.blend_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedKP.Planes.weight_cont' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedKP.Planes.exponential_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Mathlib.Topology.Algebra.MvPolynomial] compiled pinned mathlib source into the project
+[SphereTwoPolynomial]
+'CurvedKP.Planes.spherical_polynomial_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedKP.Planes.spherical_smooth_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+[SeparablePolynomial]
+'CurvedKP.Planes.productPoly_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedKP.Planes.productPoly_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedKP.Planes.sphere_product_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+[Mathlib.RingTheory.Polynomial.Bernstein] compiled pinned mathlib source into the project
+[Mathlib.Topology.ContinuousMap.Polynomial] compiled pinned mathlib source into the project
+[Mathlib.Analysis.SpecialFunctions.Bernstein] compiled pinned mathlib source into the project
+[ThresholdBernstein]
+'CurvedKP.Planes.binTail_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedKP.Planes.binTail_markov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedKP.Planes.binTail_derivative_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedKP.Planes.binTail_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedKP.Planes.binTail_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+[HyperbolicLimits]
+'CurvedKP.Planes.Hyperbolic.hyperbolic_thresholds' depends on axioms: [propext, Classical.choice, Quot.sound]
+[HyperbolicTwoKP]
+'CurvedKP.Planes.Hyperbolic.hyperbolic_two_kneser_poulsen' depends on axioms: [propext, Classical.choice, Quot.sound]
+[SphereTwoKP]
+'CurvedKP.Planes.spherical_closed_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedKP.Planes.sphere_two_kneser_poulsen' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS: 48 public local theorems, 18 local and dependency modules.

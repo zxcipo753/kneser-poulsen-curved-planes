@@ -1,0 +1,532 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\pagestyle{plain}
+
+\hypersetup{
+  pdftitle={The Kneser-Poulsen inequalities on the sphere and the hyperbolic plane},
+  pdfauthor={Peiwei Wu and Qian Peng}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Sph}{\mathbb{S}^2}
+\newcommand{\Hyp}{\mathbb{H}^2}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\ip}[2]{\langle #1, #2 \rangle}
+
+\title{\textbf{The Kneser--Poulsen inequalities on the sphere\\ and the hyperbolic plane}}
+\author{Peiwei Wu \qquad Qian Peng\thanks{Corresponding author. E-mail: \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{3 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For any finite family of closed geodesic disks on the unit two-sphere or in the hyperbolic plane, a pairwise expansion of the centers weakly increases the area of the union and weakly decreases the area of the common intersection. Each disk keeps its own nonnegative radius. The spherical result allows disconnected intersections and caps on either side of a hemisphere in size. The hyperbolic union may have holes. The hyperbolic intersection inequality was proved by Csik\'os and Horv\'ath. Together with the Euclidean theorem of Bezdek and Connelly, these results cover all complete simply connected surfaces of constant curvature by rescaling. The proof compares the exponential area transforms at the two endpoint configurations. In each geometry a divided-difference identity gives a positive kernel for the off-diagonal mixed derivatives of a polynomial test. Binomial threshold polynomials recover disk areas. Both geometric endpoint theorems are formalized in Lean~4.
+
+\medskip
+\noindent\textbf{Keywords:} Kneser--Poulsen conjecture, spherical disks, hyperbolic disks, area comparison.
+
+\noindent\textbf{MSC 2020:} Primary 52A55; Secondary 51M10, 52A40.
+\end{abstract}
+
+\section{Introduction}
+
+Poulsen \cite{poulsen1954} and Kneser \cite{kneser1955} independently conjectured that if a finite collection of congruent balls in Euclidean space $\R^d$ is rearranged so that no pairwise distance between centers decreases, then the volume of their union cannot decrease. In its general constant-curvature formulation, one considers any finite labeled family of closed geodesic balls with individually fixed radii in a simply connected space form $M$, and asks whether every pairwise expansion of the centers weakly increases the volume of the union and weakly decreases the volume of the common intersection.
+
+In the Euclidean plane $\R^2$, Bezdek and Connelly \cite{bc2002} settled both inequalities for all finite families and arbitrary radii by lifting the discrete rearrangement to a continuous expansive motion in $\R^4$ and invoking Csik\'os's Schl\"afli-type derivative formula. In Euclidean dimensions $d \ge 3$, the conjecture remains open in general. For results on configurations with few balls, see \cite{abpr,wp2026}. On the unit sphere $\mathbb{S}^d$, Bezdek and Connelly \cite{bc2004} established both inequalities for arbitrary finite collections of hemispheres ($r_i = \pi/2$), and Csik\'os \cite{cs2006} derived curved Schl\"afli-type variation formulas whenever a continuous expansive motion exists in constant curvature.
+
+For the two curved constant-curvature planes, namely the unit two-sphere $\Sph$ and the hyperbolic plane $\Hyp$ of constant curvature $-1$, substantial partial results were obtained in 2018. Using central sets of Riemannian subsets, Gorbovickis \cite[Thm.~1.2]{gorb2018} proved the union inequality on both $\Sph$ and $\Hyp$ under the topological assumption that the interior of the union at the start of a contraction (that is, at the expanded configuration) is simply connected; on $\Sph$, his corollaries \cite[Cors.~1.3--1.4]{gorb2018} also cover connected initial intersections, arbitrary intersections when all radii satisfy $r_i \le \pi/2$, and arbitrary unions when all radii satisfy $r_i \ge \pi/2$. Independently, Csik\'os and Horv\'ath \cite[Thm.~3.1]{ch2018} established the full intersection inequality in $\Hyp$ for arbitrary finite families and arbitrary radii. The unrestricted union inequality in $\Hyp$ (allowing unions with holes) and the full spherical inequalities for arbitrary unions and mixed radii remained open.
+
+Our companion spherical theorem \cite{wpsphere} applies in every dimension $d\ge1$ to at most $d+4$ caps, hence to at most six disks on $\Sph$. Here the dimension is fixed and the number of disks is unrestricted. We settle the full Kneser--Poulsen conjecture on both $\Sph$ and $\Hyp$ without any restriction on cardinality, radii, or topology. Let $M$ denote either $\Sph$ or $\Hyp$, equipped with its geodesic distance $d$ and canonical intrinsic area measure $A$, and write
+\[
+  B(p,r) = \{x \in M : d(x,p) \le r\}
+\]
+for the closed geodesic disk of center $p \in M$ and radius $r \ge 0$. Given a finite index set $I$, we say that $q = (q_i)_{i \in I}$ in $M$ is an \emph{expansion} of $p = (p_i)_{i \in I}$ if $d(q_i, q_j) \ge d(p_i, p_j)$ for all $i,j \in I$.
+
+\begin{theorem}\label{thm:main}
+Let $M$ be the unit two-sphere $\Sph$ or the hyperbolic plane $\Hyp$ of constant curvature $-1$. If $q = (q_i)_{i \in I}$ is an expansion of $p = (p_i)_{i \in I}$ in $M$ for a finite index set $I$, then for every choice of nonnegative real radii $(r_i)_{i \in I}$,
+\begin{align*}
+  A\!\left(\bigcup_{i \in I} B(p_i, r_i)\right) &\le A\!\left(\bigcup_{i \in I} B(q_i, r_i)\right), \\
+  A\!\left(\bigcap_{i \in I} B(q_i, r_i)\right) &\le A\!\left(\bigcap_{i \in I} B(p_i, r_i)\right).
+\end{align*}
+\end{theorem}
+
+Table~\ref{tab:status} places Theorem~\ref{thm:main} alongside the closest prior results in $\Sph$ and $\Hyp$. Note that for $I = \emptyset$, the empty intersection is all of $M$ (of area $4\pi$ on $\Sph$ and $+\infty$ on $\Hyp$), so both inequalities hold with equality in extended nonnegative reals.
+
+\begin{table}[t]
+\centering
+\small
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}p{6.5cm} >{\raggedright\arraybackslash}p{5.5cm} @{}}
+\toprule
+\textbf{Case} & \textbf{Closest prior theorem} & \textbf{Theorem~\ref{thm:main}} \\
+\midrule
+$\Sph$ union & Gorbovickis \cite{gorb2018}: simply connected interior before contraction (Thm.~1.2), or all $r_i \ge \pi/2$ (Cor.~1.4(i)). & All finite unions, including those with holes, and all radii $r_i \ge 0$. \\
+$\Sph$ intersection & Gorbovickis \cite{gorb2018}: connected before contraction (Cor.~1.3), or all $r_i \le \pi/2$ (Cor.~1.4(ii)); hemispheres \cite{bc2004}. & All intersections, including disconnected ones, and all radii $r_i \ge 0$. \\
+$\Hyp$ union & Gorbovickis \cite[Thm.~1.2]{gorb2018}: simply connected interior before contraction. & Arbitrary finite unions (including holes) and arbitrary radii $r_i \ge 0$. \\
+$\Hyp$ intersection & Csik\'os--Horv\'ath \cite[Thm.~3.1]{ch2018}: arbitrary finite families and arbitrary radii. & Unified transform proof and Lean~4 formalization of the full inequality. \\
+\bottomrule
+\end{tabular}
+\caption{Comparison of Theorem~\ref{thm:main} with prior results on the two curved constant-curvature planes.}
+\label{tab:status}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.92, >=stealth]
+  % Panel (a): Ring of disks enclosing a hole
+  \begin{scope}[shift={(0,0)}]
+    \node[anchor=west, font=\small\bfseries] at (-2.55, 2.82) {(a) Multiply connected union};
+    \draw[gray!45, rounded corners=4pt, fill=gray!4, line width=0.7pt] (-2.55, -2.25) rectangle (2.55, 2.48);
+
+    % 6 disks arranged in a ring leaving a visible central hole, lifted cleanly above bottom caption
+    \begin{scope}[shift={(0, 0.34)}]
+      \foreach \ang in {0,60,120,180,240,300} {
+        \fill[blue!18, opacity=0.75] (\ang:1.05) circle (0.66);
+      }
+      \foreach \ang in {0,60,120,180,240,300} {
+        \draw[blue!75!black, line width=0.85pt] (\ang:1.05) circle (0.66);
+        \fill[blue!75!black] (\ang:1.05) circle (1.5pt);
+      }
+      \node[font=\scriptsize, text=orange!80!black] at (0, 0.02) {hole};
+    \end{scope}
+
+    \node[anchor=south, font=\scriptsize, text=gray!75!black] at (0, -2.10) {Six disks enclosing one hole};
+  \end{scope}
+
+  % Panel (b): Two-dimensional Archimedes duality S^2 vs H^2
+  \begin{scope}[shift={(7.25, 0)}]
+    \node[anchor=west, font=\small\bfseries] at (-3.75, 2.82) {(b) Two-dimensional uniform-height duality};
+
+    % Top box: S^2
+    \draw[blue!55!black, rounded corners=4pt, fill=blue!5, line width=0.75pt] (-3.75, 0.22) rectangle (4.57, 2.48);
+    \node[anchor=north west, font=\small\bfseries, text=blue!75!black] at (-3.55, 2.36) {Sphere $\Sph$: $p \cdot x \in [-1,1]$};
+    \node[anchor=west, font=\scriptsize] at (-3.55, 1.56) {$\E[e^{w \cdot X}] = \sinh(|w|)/|w| = f(|w|)$};
+    \node[anchor=west, font=\scriptsize, text=blue!75!black] at (-3.55, 0.72) {$f(u)-f(v) = (u^2-v^2)\int_0^1 t(1-t)f(tu)f((1-t)v)\,dt$};
+
+    % Mini circle diagram on right of top box (clear of text)
+    \begin{scope}[shift={(3.05, 1.74)}]
+      \draw[blue!75!black, line width=0.9pt] (0,0) circle (0.46);
+      \draw[orange!85!black, line width=0.8pt] (-0.42, 0.18) -- (0.42, 0.18);
+      \draw[orange!85!black, line width=0.8pt] (-0.45, -0.06) -- (0.45, -0.06);
+      \draw[teal!80!black, <->, line width=0.45pt, >=latex] (0.60, -0.06) -- (0.60, 0.18);
+      \node[anchor=west, font=\scriptsize, text=teal!80!black] at (0.62, 0.06) {$\Delta h$};
+    \end{scope}
+
+    % Bottom box: H^2
+    \draw[teal!60!black, rounded corners=4pt, fill=teal!5, line width=0.75pt] (-3.75, -2.25) rectangle (4.57, -0.02);
+    \node[anchor=north west, font=\small\bfseries, text=teal!75!black] at (-3.55, -0.14) {Hyperbolic $\Hyp$: $[p,x] \in [1,\infty)$};
+    \node[anchor=west, font=\scriptsize] at (-3.55, -0.96) {$\int_{\Hyp} e^{-[w,x]}\,dA = 2\pi g(u),\quad u=\sqrt{[w,w]}$};
+    \node[anchor=west, font=\scriptsize, text=teal!75!black] at (-3.55, -1.74) {$g(u)-g(v) = \tfrac{v^2-u^2}{2uv}\int_{\R} e^{-|1-t|u - |t|v}\,dt$};
+
+    % Mini hyperboloid diagram on right of bottom box (clear of text)
+    \begin{scope}[shift={(3.05, -0.96)}]
+      \draw[teal!75!black, line width=0.9pt] (-0.50, 0.44) .. controls (-0.18, -0.14) and (0.18, -0.14) .. (0.50, 0.44);
+      \draw[orange!85!black, line width=0.8pt] (-0.28, 0.10) -- (0.28, 0.10);
+      \draw[orange!85!black, line width=0.8pt] (-0.46, 0.38) -- (0.46, 0.38);
+      \draw[blue!75!black, <->, line width=0.45pt, >=latex] (0.58, 0.10) -- (0.58, 0.38);
+      \node[anchor=west, font=\scriptsize, text=blue!75!black] at (0.60, 0.24) {$\Delta h$};
+    \end{scope}
+  \end{scope}
+\end{tikzpicture}
+\caption{(a) The interior of this union fails the simple-connectivity hypothesis in Gorbovickis's theorem. (b) Bands with the same height increment have the same area within each model. For uniform probability on the sphere, $f(u)=\sinh(u)/u$ with $f(0)=1$. For hyperbolic area, $g(u)=e^{-u}/u$ for $u>0$ and $w$ is future timelike.}
+\label{fig:overview}
+\end{figure}
+
+\begin{remark}[Why the two-dimensional transforms have a sign]\label{rem:archimedes}
+On $\Sph$, the height $p\cdot x$ sends normalized surface area to the uniform probability distribution on $[-1,1]$. On $\Hyp$, the height $[p,x]=\cosh d(p,x)$ sends area to $2\pi$ times Lebesgue measure on $[1,\infty)$. Their exponential transforms are the elementary functions $f$ and $2\pi g$ in Figure~\ref{fig:overview}. The function $f$ increases with the squared frequency, whereas $g$ decreases. Accordingly, the positive kernels represent $(f(u)-f(v))/(u^2-v^2)$ on the sphere and $(g(u)-g(v))/(v^2-u^2)$ in the hyperbolic plane, for distinct positive $u,v$. Each kernel factors under an integral into transforms at rescaled frequencies. Integrating over two copies of the space realizes that product and gives the endpoint comparisons in Propositions~\ref{prop:s-poly} and~\ref{prop:h-poly}.
+\end{remark}
+
+The remainder of the paper is organized as follows. Section~2 collects the elementary properties of the binomial threshold polynomials used in both geometries. Section~3 proves Theorem~\ref{thm:main} on $\Sph$, and Section~4 proves both inequalities on $\Hyp$. Section~5 describes the coordinate normalizations and the companion Lean~4 formal verification.
+
+\section{Binomial threshold polynomials}
+
+To pass from polynomial test functions to sharp disk indicators while preserving the signs of all off-diagonal mixed partial derivatives, we use the Bernstein tail polynomials of the binomial distribution. For an integer $m \ge 1$ and a threshold $a \in [0,1]$, set $k = \lceil ma \rceil \in \{0,1,\dots,m\}$ and define the polynomial $g_{m,a} \in \R[z]$ by
+\[
+  g_{m,a}(z) = \sum_{j=k}^m \binom{m}{j} z^j (1-z)^{m-j}.
+\]
+For $z \in [0,1]$, $g_{m,a}(z) = \Prb\{\operatorname{Bin}(m,z) \ge \lceil ma \rceil\}$.
+
+\begin{lemma}\label{lem:bernstein}
+Let $m \ge 1$ and $a \in [0,1]$. Then:
+\begin{enumerate}
+  \item[\emph{(i)}] $0 \le g_{m,a}(z) \le 1$ and $g_{m,a}'(z) \ge 0$ for all $z \in [0,1]$.
+  \item[\emph{(ii)}] For every $z \in [0,1] \setminus \{a\}$, $\lim_{m \to \infty} g_{m,a}(z) = \1_{[a,1]}(z)$.
+  \item[\emph{(iii)}] If $a > 0$, then $g_{m,a}(0) = 0$ and $0 \le g_{m,a}(z) \le z/a$ for all $z \in [0,1]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) On $[0,1]$ the summands are nonnegative binomial probabilities summing to at most $1$. If $k = 0$ (which occurs only when $a = 0$), then $g_{m,0}(z) \equiv 1$ and $g_{m,0}'(z) \equiv 0$. If $k \ge 1$, differentiating term by term and using $j\binom{m}{j} = m\binom{m-1}{j-1}$ and $(m-j)\binom{m}{j} = m\binom{m-1}{j}$ produces a telescoping sum:
+\begin{align*}
+  g_{m,a}'(z) &= m \sum_{j=k}^m \binom{m-1}{j-1} z^{j-1}(1-z)^{m-j}
+    - m \sum_{j=k}^{m-1} \binom{m-1}{j} z^j (1-z)^{m-1-j} \\
+  &= m \binom{m-1}{k-1} z^{k-1}(1-z)^{m-k} \ge 0.
+\end{align*}
+
+(ii) Let $S_m \sim \operatorname{Bin}(m,z)$, so $\E[S_m/m] = z$ and $\operatorname{Var}(S_m/m) = z(1-z)/m \le 1/(4m)$. If $z < a$, then $k/m = \lceil ma \rceil/m \ge a > z$, so Chebyshev's inequality gives
+\[
+  g_{m,a}(z) = \Prb(S_m/m \ge k/m) \le \Prb(S_m/m - z \ge a - z) \le \frac{1}{4m(a-z)^2} \to 0.
+\]
+If $z > a$, then for every $m > 2/(z-a)$ we have $k/m < a + 1/m < (a+z)/2$, whence
+\[
+  1 - g_{m,a}(z) = \Prb(S_m/m < k/m) \le \Prb\!\left(z - S_m/m > \frac{z-a}{2}\right) \le \frac{1}{m(z-a)^2} \to 0.
+\]
+
+(iii) When $a > 0$ and $m \ge 1$, we have $k = \lceil ma \rceil \ge \max\{1, ma\}$. Hence $g_{m,a}(0) = \Prb(\operatorname{Bin}(m,0) \ge k) = 0$, and Markov's inequality yields
+\[
+  g_{m,a}(z) = \Prb(S_m \ge k) \le \Prb(S_m \ge ma) \le \frac{\E[S_m]}{ma} = \frac{z}{a}. \qedhere
+\]
+\end{proof}
+
+Observe next how the sign of off-diagonal mixed partial derivatives behaves under intersection and union polynomials. Given univariate polynomials $h_1, \dots, h_N$ taking values in $[0,1]$ with $h_i' \ge 0$ on a domain $J \subset \R$, define
+\begin{equation}\label{eq:poly-int-uni}
+  F_{\mathrm{int}}(s) = \prod_{i=1}^N h_i(s_i), \qquad
+  F_{\mathrm{uni}}(s) = 1 - \prod_{i=1}^N \bigl(1 - h_i(s_i)\bigr).
+\end{equation}
+For all $i \ne j$ and all $s \in J^N$,
+\begin{equation}\label{eq:mixed-signs}
+\begin{aligned}
+  (\partial_i \partial_j F_{\mathrm{int}})(s) &= h_i'(s_i) h_j'(s_j) \prod_{k \notin \{i,j\}} h_k(s_k) \ge 0, \\
+  (\partial_i \partial_j F_{\mathrm{uni}})(s) &= -h_i'(s_i) h_j'(s_j) \prod_{k \notin \{i,j\}} \bigl(1 - h_k(s_k)\bigr) \le 0.
+\end{aligned}
+\end{equation}
+
+\section{Disks on the unit two-sphere}
+
+Let $\sigma = A/(4\pi)$ be the normalized surface probability measure on $\Sph \subset \R^3$. Fix a finite index set $I = \{1,\dots,N\}$ ($N \ge 1$) and centers $p_1,\dots,p_N \in \Sph$ and $q_1,\dots,q_N \in \Sph$. For $x \in \Sph$, define the vectors of ambient inner products
+\[
+  P(x) = (p_1 \cdot x, \dots, p_N \cdot x) \in [-1,1]^N, \qquad
+  Q(x) = (q_1 \cdot x, \dots, q_N \cdot x) \in [-1,1]^N,
+\]
+and set $\Delta_{ij} = p_i \cdot p_j - q_i \cdot q_j$. Because $d(p_i, p_j) = \arccos(p_i \cdot p_j)$ and $\cos$ is decreasing on $[0,\pi]$, the expansion condition $d(q_i, q_j) \ge d(p_i, p_j)$ is equivalent to $\Delta_{ij} \ge 0$ for all $i,j$, with $\Delta_{ii} = 0$.
+
+\begin{lemma}[Spherical divided-difference kernel]\label{lem:s-kernel}
+Define $f(u) = \sinh(u)/u$ for $u \ne 0$ and $f(0) = 1$. Then for all $u, v \in \R$,
+\begin{equation}\label{eq:s-kernel}
+  f(u) - f(v) = (u^2 - v^2) \int_0^1 t(1-t)\, f(tu)\, f((1-t)v)\,dt.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $S(u,t) = t f(tu)$, so that $S(u,t) = \sinh(ut)/u$ when $u \ne 0$ and $S(0,t) = t$. For every $u \in \R$ and $t \in \R$, direct differentiation gives
+\[
+  \partial_t S(u,t) = \cosh(ut), \qquad \partial_t \cosh(ut) = u^2 S(u,t).
+\]
+Consider $W(t) = \cosh(ut)\, S(v,1-t) + S(u,t)\, \cosh(v(1-t))$. Differentiating with respect to $t$, the $\cosh(ut)\cosh(v(1-t))$ terms cancel identically:
+\begin{align*}
+  W'(t) &= u^2 S(u,t) S(v,1-t) - \cosh(ut)\cosh(v(1-t)) \\
+        &\qquad + \cosh(ut)\cosh(v(1-t)) - v^2 S(u,t) S(v,1-t)
+         = (u^2 - v^2) S(u,t) S(v,1-t).
+\end{align*}
+Since $S(w,0) = 0$ and $S(w,1) = f(w)$, evaluating $W(1) - W(0) = \int_0^1 W'(t)\,dt$ yields \eqref{eq:s-kernel}.
+\end{proof}
+
+In both polynomial comparison formulas, $\sum_{i\ne j}$ ranges over ordered pairs.
+
+\begin{proposition}[Spherical polynomial comparison]\label{prop:s-poly}
+Let $X, Y$ be independent random points of $\Sph$ distributed according to $\sigma$, and put $Z_t = tP(X) + (1-t)Q(Y) \in [-1,1]^N$ for $t \in [0,1]$. Then for every real polynomial $F$ on $\R^N$,
+\begin{equation}\label{eq:s-poly}
+  \E\bigl[F(P(X))\bigr] - \E\bigl[F(Q(X))\bigr]
+  = \int_0^1 t(1-t) \sum_{i \ne j} \Delta_{ij}\, \E\bigl[(\partial_i \partial_j F)(Z_t)\bigr]\,dt.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By Archimedes's area formula, a spherical zone of height $dh$ on $\Sph$ has surface area $2\pi\,dh$, so for every unit vector $e \in \Sph$, $e \cdot X$ is uniformly distributed on $[-1,1]$. Rotating any vector $w \in \R^3$ to $|w|e_3$ yields
+\begin{equation}\label{eq:s-laplace}
+  \E\bigl[e^{w \cdot X}\bigr] = \frac{1}{2} \int_{-1}^1 e^{|w|s}\,ds = f(|w|),
+\end{equation}
+which holds for $w = 0$ as well since $f(0) = 1$.
+
+Now let $\lambda \in \R^N$ and set $w_p = \sum_{i=1}^N \lambda_i p_i$, $w_q = \sum_{i=1}^N \lambda_i q_i$, $u = |w_p|$, and $v = |w_q|$. Since $\Delta_{ii} = 0$, we have
+\[
+  u^2 - v^2 = |w_p|^2 - |w_q|^2 = \sum_{i \ne j} \Delta_{ij} \lambda_i \lambda_j.
+\]
+By \eqref{eq:s-laplace} and the independence of $X$ and $Y$,
+\[
+  f(tu)\, f((1-t)v) = \E\bigl[e^{t w_p \cdot X}\bigr]\, \E\bigl[e^{(1-t) w_q \cdot Y}\bigr]
+  = \E\bigl[e^{\lambda \cdot Z_t}\bigr].
+\]
+Substituting these identities into \eqref{eq:s-kernel} gives, for every $\lambda \in \R^N$,
+\begin{equation}\label{eq:s-exp-id}
+  \E\bigl[e^{\lambda \cdot P(X)}\bigr] - \E\bigl[e^{\lambda \cdot Q(X)}\bigr]
+  = \int_0^1 t(1-t) \sum_{i \ne j} \Delta_{ij}\, \lambda_i \lambda_j\, \E\bigl[e^{\lambda \cdot Z_t}\bigr]\,dt.
+\end{equation}
+Fix any multi-index $\alpha = (\alpha_1,\dots,\alpha_N) \in \Z_{\ge 0}^N$ and apply the differential operator $\partial_\lambda^\alpha = \partial_{\lambda_1}^{\alpha_1} \cdots \partial_{\lambda_N}^{\alpha_N}$ to both sides of \eqref{eq:s-exp-id} at $\lambda = 0$. Because $P(X)$, $Q(X)$, and $Z_t$ all lie in the compact cube $[-1,1]^N$, every partial derivative of the exponential integrands is uniformly bounded on a compact neighborhood of $\lambda = 0$, justifying differentiation under the expectations and the integral over $t \in [0,1]$. On the left-hand side we obtain $\E[P(X)^\alpha] - \E[Q(X)^\alpha]$. On the right-hand side, for each pair $i \ne j$, the Leibniz rule at $\lambda = 0$ retains only the term in which one $\partial_{\lambda_i}$ differentiates $\lambda_i$ and one $\partial_{\lambda_j}$ differentiates $\lambda_j$, giving
+\[
+  \partial_\lambda^\alpha \bigl(\lambda_i \lambda_j e^{\lambda \cdot z}\bigr)\big|_{\lambda=0}
+  = \alpha_i \alpha_j z^{\alpha - e_i - e_j} = (\partial_i \partial_j z^\alpha)(z)
+\]
+(interpreted as $0$ whenever $\alpha_i = 0$ or $\alpha_j = 0$). This proves \eqref{eq:s-poly} for every monomial $z^\alpha$, and linearity extends it to every real polynomial $F$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} for $M = \Sph$]
+If $I = \emptyset$, both endpoint unions are empty and both intersections equal $\Sph$, so both inequalities hold with equality. Assume $I = \{1,\dots,N\}$ with $N \ge 1$.
+
+For each $i \in I$, set $c_i = \cos(\min\{r_i, \pi\}) \in [-1,1]$ and $a_i = (1 + c_i)/2 \in [0,1]$. Then for every $x \in \Sph$,
+\[
+  x \in B(p_i, r_i) \iff p_i \cdot x \ge c_i \iff \frac{1 + p_i \cdot x}{2} \ge a_i,
+\]
+including the boundary cases $r_i = 0$ ($c_i = 1$, $a_i = 1$) and $r_i \ge \pi$ ($c_i = -1$, $a_i = 0$, $B(p_i, r_i) = \Sph$).
+
+For each integer $m \ge 1$, define the univariate polynomials $h_{m,i}(s) = g_{m,a_i}((1+s)/2)$ on $[-1,1]$. By Lemma~\ref{lem:bernstein}(i), $h_{m,i}$ maps $[-1,1]$ into $[0,1]$ and satisfies $h_{m,i}'(s) = \frac{1}{2} g_{m,a_i}'((1+s)/2) \ge 0$ on $[-1,1]$. Let $F_{\mathrm{int}}^{(m)}$ and $F_{\mathrm{uni}}^{(m)}$ be formed from $(h_{m,1},\dots,h_{m,N})$ as in \eqref{eq:poly-int-uni}. Since $Z_t \in [-1,1]^N$, $\Delta_{ij} \ge 0$, and $t(1-t) \ge 0$ on $[0,1]$, \eqref{eq:mixed-signs} and Proposition~\ref{prop:s-poly} immediately give
+\begin{equation}\label{eq:s-prelimit}
+  \E\bigl[F_{\mathrm{int}}^{(m)}(Q(X))\bigr] \le \E\bigl[F_{\mathrm{int}}^{(m)}(P(X))\bigr],
+  \qquad
+  \E\bigl[F_{\mathrm{uni}}^{(m)}(P(X))\bigr] \le \E\bigl[F_{\mathrm{uni}}^{(m)}(Q(X))\bigr].
+\end{equation}
+
+For every $i \in I$, the level set $\{x \in \Sph : p_i \cdot x = c_i\}$ is a circle of latitude (or a single pole if $c_i = \pm 1$) and therefore has $\sigma$-measure zero, and the same holds for $q_i$. Hence, for $\sigma$-almost every $x \in \Sph$, we have $(1 + p_i \cdot x)/2 \ne a_i$ and $(1 + q_i \cdot x)/2 \ne a_i$ for all $i \in I$. By Lemma~\ref{lem:bernstein}(ii),
+\[
+  F_{\mathrm{int}}^{(m)}(P(x)) \to \1_{\bigcap_{i \in I} B(p_i, r_i)}(x),
+  \qquad
+  F_{\mathrm{uni}}^{(m)}(P(x)) \to \1_{\bigcup_{i \in I} B(p_i, r_i)}(x)
+\]
+for $\sigma$-almost every $x \in \Sph$, and likewise for $Q$. Since $0 \le F_{\mathrm{int}}^{(m)}, F_{\mathrm{uni}}^{(m)} \le 1$ on $[-1,1]^N$, dominated convergence as $m \to \infty$ in \eqref{eq:s-prelimit}, followed by multiplication by $4\pi$, proves both inequalities of Theorem~\ref{thm:main} on $\Sph$.
+\end{proof}
+
+\section{Disks in the hyperbolic plane}
+
+We realize the hyperbolic plane $\Hyp$ as the future sheet of the unit hyperboloid
+\[
+  \Hyp = \{x = (x_0, x_1, x_2) \in \R^3 : [x,x] = 1,\ x_0 > 0\}
+\]
+with respect to the Lorentzian bilinear form $[x,y] = x_0 y_0 - x_1 y_1 - x_2 y_2$. In this model, the geodesic distance satisfies $[p,x] = \cosh d(p,x) \ge 1$ for all $p,x \in \Hyp$, and the intrinsic hyperbolic area element in spatial coordinates $(x_1, x_2) \in \R^2$ is $dA(x) = dx_1\,dx_2 / x_0$, where $x_0 = \sqrt{1 + x_1^2 + x_2^2}$.
+
+Fix a finite index set $I = \{1,\dots,N\}$ ($N \ge 1$) and centers $p_1,\dots,p_N \in \Hyp$ and $q_1,\dots,q_N \in \Hyp$. Set
+\[
+  U_p(x) = \bigl(e^{-[p_1,x]}, \dots, e^{-[p_N,x]}\bigr) \in (0, e^{-1}]^N,
+  \qquad
+  D_{ij} = [q_i, q_j] - [p_i, p_j].
+\]
+Because $\cosh$ is strictly increasing on $[0,\infty)$, the expansion hypothesis $d(q_i, q_j) \ge d(p_i, p_j)$ is equivalent to $D_{ij} \ge 0$ for all $i,j$, with $D_{ii} = 0$. For any polynomial $F$ on $\R^N$ with $F(0) = 0$, we write
+\[
+  V_p(F) = \int_{\Hyp} F\bigl(U_p(x)\bigr)\,dA(x).
+\]
+A vector $v = (v_0, v_1, v_2) \in \R^3$ is called \emph{future timelike} if $v_0 > \sqrt{v_1^2 + v_2^2}$, in which case $[v,v] > 0$.
+
+\begin{lemma}[Hyperbolic Laplace transform and divided-difference kernel]\label{lem:h-kernel}
+\leavevmode
+\begin{enumerate}
+  \item[\emph{(i)}] For every future timelike vector $v \in \R^3$ with $u = \sqrt{[v,v]} > 0$,
+  \begin{equation}\label{eq:h-laplace}
+    \int_{\Hyp} e^{-[v,x]}\,dA(x) = 2\pi\, \frac{e^{-u}}{u}.
+  \end{equation}
+  \item[\emph{(ii)}] Setting $g(u) = e^{-u}/u$ for $u > 0$, every pair $u, v > 0$ satisfies
+  \begin{equation}\label{eq:h-kernel}
+    g(u) - g(v) = \frac{v^2 - u^2}{2uv} \int_{\R} e^{-|1-t|u - |t|v}\,dt.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Since the group $SO^+(1,2)$ acts transitively on $\Hyp$ by area-preserving isometries, we may move $v$ to its rest frame $(u, 0, 0)$. In geodesic polar coordinates $(r,\theta) \in (0,\infty) \times [0,2\pi)$ about $(1,0,0)$, the hyperbolic area element is $\sinh r\,dr\,d\theta$ and $[v,x] = u\cosh r$, giving
+\[
+  \int_{\Hyp} e^{-[v,x]}\,dA(x)
+  = 2\pi \int_0^\infty e^{-u\cosh r} \sinh r\,dr
+  = 2\pi \left[-\frac{e^{-u\cosh r}}{u}\right]_{r=0}^{\infty}
+  = 2\pi\, \frac{e^{-u}}{u}.
+\]
+
+(ii) Split the integral over $\R$ into $(-\infty,0]$, $[0,1]$, and $[1,\infty)$. Substituting $s = -t$ on $(-\infty,0]$ and $s = t-1$ on $[1,\infty)$ gives the two tail contributions
+\[
+  \int_{-\infty}^0 e^{-(1-t)u + tv}\,dt + \int_1^\infty e^{-(t-1)u - tv}\,dt
+  = \int_0^\infty e^{-(1+s)u - sv}\,ds + \int_0^\infty e^{-su - (1+s)v}\,ds
+  = \frac{e^{-u} + e^{-v}}{u + v}.
+\]
+When $u \ne v$, the middle interval evaluates to
+\[
+  \int_0^1 e^{-(1-t)u - tv}\,dt = \frac{e^{-v} - e^{-u}}{u - v}.
+\]
+Adding the two expressions yields
+\begin{align*}
+  \int_{\R} e^{-|1-t|u - |t|v}\,dt
+  &= \frac{(e^{-u} + e^{-v})(u - v) + (e^{-v} - e^{-u})(u + v)}{u^2 - v^2} \\
+  &= \frac{2(u e^{-v} - v e^{-u})}{u^2 - v^2}
+   = \frac{2uv}{v^2 - u^2}\!\left(\frac{e^{-u}}{u} - \frac{e^{-v}}{v}\right),
+\end{align*}
+which rearranges to \eqref{eq:h-kernel}. When $u = v$, the integral equals $e^{-u} + e^{-u}/u$ and both sides of \eqref{eq:h-kernel} vanish identically.
+\end{proof}
+
+\begin{proposition}[Hyperbolic polynomial comparison]\label{prop:h-poly}
+For $t \in \R \setminus \{0,1\}$, write $\alpha = |1-t| > 0$, $\beta = |t| > 0$, and
+\[
+  Z(x,y,t) = \bigl(\exp(-\alpha[p_1,x] - \beta[q_1,y]), \dots, \exp(-\alpha[p_N,x] - \beta[q_N,y])\bigr) \in (0,1)^N.
+\]
+Then for every real polynomial $F$ on $\R^N$ satisfying $F(0) = 0$, the integrals $V_p(F)$ and $V_q(F)$ converge absolutely and satisfy
+\begin{equation}\label{eq:h-poly}
+  V_p(F) - V_q(F)
+  = \frac{1}{4\pi} \int_{\R} \alpha\beta \int_{\Hyp \times \Hyp}
+    \sum_{i \ne j} D_{ij}\, Z_i Z_j\, (\partial_i \partial_j F)(Z)\,dA(x)\,dA(y)\,dt,
+\end{equation}
+where the inner integral is taken over $(x,y) \in \Hyp \times \Hyp$ and the null set $t \in \{0,1\}$ is omitted.
+\end{proposition}
+
+\begin{proof}
+By finite linearity, it suffices to verify \eqref{eq:h-poly} (together with absolute convergence of both sides) for a single nonzero monomial $F(z) = z^m = \prod_{i=1}^N z_i^{m_i}$ with multi-index $m = (m_1,\dots,m_N) \in \Z_{\ge 0}^N \setminus \{0\}$.
+
+Form the linear combinations $w_p = \sum_{i=1}^N m_i p_i$ and $w_q = \sum_{i=1}^N m_i q_i$. Because each $p_i \in \Hyp$ satisfies $(p_i)_0 > \sqrt{(p_i)_1^2 + (p_i)_2^2}$ and at least one $m_i$ is positive, the triangle inequality implies $(w_p)_0 > \sqrt{(w_p)_1^2 + (w_p)_2^2}$, so $w_p$ is future timelike, and likewise $w_q$ is future timelike. Set $u = \sqrt{[w_p, w_p]} > 0$ and $v = \sqrt{[w_q, w_q]} > 0$. Because $D_{ii} = 0$,
+\[
+  v^2 - u^2 = [w_q, w_q] - [w_p, w_p] = \sum_{i \ne j} D_{ij} m_i m_j.
+\]
+Notice that $U_p(x)^m = e^{-[w_p, x]}$ and $U_q(x)^m = e^{-[w_q, x]}$. Applying Lemma~\ref{lem:h-kernel}(i) and~(ii) gives
+\begin{equation}\label{eq:h-mono-lhs}
+  V_p(z^m) - V_q(z^m)
+  = 2\pi\bigl(g(u) - g(v)\bigr)
+  = \pi\, \frac{v^2 - u^2}{uv} \int_{\R} e^{-\alpha u - \beta v}\,dt.
+\end{equation}
+On the other hand, for every $t \in \R \setminus \{0,1\}$, we have $Z(x,y,t)^m = e^{-\alpha[w_p,x]} e^{-\beta[w_q,y]}$. Since $\alpha w_p$ and $\beta w_q$ are future timelike with Lorentz norms $\alpha u$ and $\beta v$, applying \eqref{eq:h-laplace} separately in $x$ and $y$ gives
+\[
+  \alpha\beta \int_{\Hyp \times \Hyp} Z(x,y,t)^m\,dA(x)\,dA(y)
+  = \alpha\beta \left(2\pi \frac{e^{-\alpha u}}{\alpha u}\right) \left(2\pi \frac{e^{-\beta v}}{\beta v}\right)
+  = \frac{4\pi^2}{uv}\, e^{-\alpha u - \beta v}.
+\]
+Because $Z^m > 0$ and $\int_{\R} e^{-\alpha u - \beta v}\,dt < \infty$, the integral of $\alpha\beta Z^m$ over $\R \times \Hyp \times \Hyp$ converges absolutely to $\frac{4\pi^2}{uv}\int_{\R} e^{-\alpha u - \beta v}\,dt$. For every $i \ne j$, direct differentiation of $F(z) = z^m$ gives $Z_i Z_j (\partial_i \partial_j F)(Z) = m_i m_j Z^m$. Multiplying by $\frac{1}{4\pi}\sum_{i \ne j} D_{ij} m_i m_j = \frac{1}{4\pi}(v^2 - u^2)$ reproduces \eqref{eq:h-mono-lhs} and establishes \eqref{eq:h-poly}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} for $M = \Hyp$]
+If $I = \emptyset$, both unions are empty (area $0$) and both intersections equal $\Hyp$ (area $+\infty$), so both inequalities hold trivially. Assume now that $I = \{1,\dots,N\}$ with $N \ge 1$.
+
+For each $i \in I$, set $a_i = e^{-\cosh r_i} \in (0, e^{-1}]$. Then for every $x \in \Hyp$,
+\[
+  x \in B(p_i, r_i) \iff [p_i, x] \le \cosh r_i \iff U_p(x)_i \ge a_i.
+\]
+For each integer $m \ge 1$, form the intersection and union polynomials $F_{\mathrm{int}}^{(m)}$ and $F_{\mathrm{uni}}^{(m)}$ from the univariate polynomials $h_{m,i} = g_{m,a_i}$ as in \eqref{eq:poly-int-uni}. Since $a_i > 0$ and $N \ge 1$, Lemma~\ref{lem:bernstein}(iii) implies $g_{m,a_i}(0) = 0$ for every $i$, and therefore
+\[
+  F_{\mathrm{int}}^{(m)}(0) = 0, \qquad F_{\mathrm{uni}}^{(m)}(0) = 1 - \prod_{i=1}^N (1 - 0) = 0.
+\]
+(In $F_{\mathrm{uni}}^{(m)}$, the constant term $1$ cancels against the constant term of $\prod_i(1 - g_{m,a_i})$ before integration.) Because $Z \in (0,1)^N$, $D_{ij} \ge 0$, $\alpha\beta > 0$, and $Z_i Z_j > 0$, \eqref{eq:mixed-signs} and Proposition~\ref{prop:h-poly} give
+\begin{equation}\label{eq:h-prelimit}
+  V_q\bigl(F_{\mathrm{int}}^{(m)}\bigr) \le V_p\bigl(F_{\mathrm{int}}^{(m)}\bigr),
+  \qquad
+  V_p\bigl(F_{\mathrm{uni}}^{(m)}\bigr) \le V_q\bigl(F_{\mathrm{uni}}^{(m)}\bigr)
+\end{equation}
+for every $m \ge 1$.
+
+We next establish an $m$-independent integrable dominating function on $\Hyp$. By Lemma~\ref{lem:bernstein}(i) and~(iii), for all $z \in [0,1]^N$,
+\[
+  0 \le F_{\mathrm{int}}^{(m)}(z) \le g_{m,a_1}(z_1) \le \frac{z_1}{a_1} \le \sum_{i=1}^N \frac{z_i}{a_i},
+\]
+and by the elementary inequality $1 - \prod_{i=1}^N (1 - y_i) \le \sum_{i=1}^N y_i$ for $y_i \in [0,1]$,
+\[
+  0 \le F_{\mathrm{uni}}^{(m)}(z) \le \sum_{i=1}^N g_{m,a_i}(z_i) \le \sum_{i=1}^N \frac{z_i}{a_i}.
+\]
+Evaluating at $z = U_p(x)$ yields the dominating function $G_p(x) = \sum_{i=1}^N U_p(x)_i / a_i$, which is integrable over $\Hyp$ by \eqref{eq:h-laplace} (indeed, $\int_{\Hyp} G_p\,dA = 2\pi e^{-1}\sum_{i=1}^N a_i^{-1} < \infty$), and similarly $G_q \in L^1(\Hyp)$.
+
+Finally, for every $i \in I$, the boundary $\{x \in \Hyp : U_p(x)_i = a_i\} = \{x \in \Hyp : d(p_i, x) = r_i\}$ is a geodesic circle (or a singleton if $r_i = 0$) and hence has $A$-measure zero, and likewise for $q_i$. By Lemma~\ref{lem:bernstein}(ii),
+\[
+  F_{\mathrm{int}}^{(m)}\bigl(U_p(x)\bigr) \to \1_{\bigcap_{i \in I} B(p_i, r_i)}(x),
+  \qquad
+  F_{\mathrm{uni}}^{(m)}\bigl(U_p(x)\bigr) \to \1_{\bigcup_{i \in I} B(p_i, r_i)}(x)
+\]
+for $A$-almost every $x \in \Hyp$, and likewise for $q$. Letting $m \to \infty$ in \eqref{eq:h-prelimit} via dominated convergence with dominating functions $G_p, G_q \in L^1(\Hyp)$ yields both inequalities of Theorem~\ref{thm:main} on $\Hyp$.
+\end{proof}
+
+\section{Geometric normalizations and formal verification}
+
+Both halves of Theorem~\ref{thm:main} have been formalized and kernel-checked from source in Lean~4.19.0 against Mathlib commit \texttt{c44e0c8e}, using the spherical and hyperbolic measures described below. Because the proofs rely critically on the exact normalizations of the area measures on $\Sph$ and $\Hyp$, we briefly record the coordinate identifications certified in the formalization.
+
+\paragraph{Canonical surface measure on $\Sph$.}
+The spherical formalization uses Mathlib's canonical sphere measure \texttt{volume.toSphere} on the metric unit sphere in $\R^3$, with geodesic distance $d(p,q) = \arccos(p \cdot q)$. For $0 < c \le 1$, the area of the open cap $\{v \in \Sph : p \cdot v > c\}$ is computed directly from the three-dimensional volume of the radial cone $\{x \in \R^3 : |x| < 1,\ c|x| < p \cdot x\}$ by horizontal slicing at height $z \in (0,1)$: the squared slice radius is $\min\{1 - z^2, (z/c)^2 - z^2\}$, and splitting the integral at $z = c$ gives cone volume $\frac{2\pi}{3}(1-c)$ and hence cap area $2\pi(1-c)$. Complementation and one-sided limits recover the complete uniform height law on $[-1,1]$, including at $c = 0$ and at the poles $c = \pm 1$, yielding \eqref{eq:s-laplace} directly from Mathlib's surface measure.
+
+\paragraph{Poincar\'e upper half-plane model of $\Hyp$.}
+The hyperbolic formalization is stated directly on Mathlib's Poincar\'e upper half-plane $\mathbb{H} = \{u + iy \in \mathbb{C} : y > 0\}$ with its built-in hyperbolic metric \texttt{dist}, metric closed balls \texttt{closedBall}, and standard Poincar\'e area measure $du\,dy/y^2$ (valued in extended nonnegative reals so that the empty intersection $\mathbb{H}$ is included). The hyperboloid coordinates $(s_1, s_2) \in \R^2$ with time coordinate $T = \sqrt{1 + s_1^2 + s_2^2}$ and area element $ds_1\,ds_2 / T$ are pulled back to $(u,y) \in \R \times (0,\infty)$ via
+\[
+  s_1 = \frac{u}{y}, \qquad s_2 = \frac{u^2 + y^2 - 1}{2y}, \qquad T = \frac{u^2 + y^2 + 1}{2y}.
+\]
+A direct calculation verifies that the Jacobian determinant of $(u,y) \mapsto (s_1, s_2)$ equals $T/y^2$, so $(ds_1\,ds_2)/T = du\,dy/y^2$ identically, and that the Lorentz pairing equals $1 + \frac{(u-u')^2 + (y-y')^2}{2yy'} = \cosh d(u+iy, u'+iy')$. The Laplace transform \eqref{eq:h-laplace} is then verified for every future timelike vector by an orthogonal spatial rotation followed by a one-dimensional hyperbolic rapidity shift.
+
+\paragraph{Kernel audit.}
+The companion formalization consists of 18 local Lean modules with 48 audited public theorems, terminating in the two geometric declarations:
+\begin{itemize}
+  \item \texttt{SphereTwoKP.lean}: {\small\texttt{CurvedKP.Planes.sphere\_two\_kneser\_poulsen}};
+  \item \texttt{HyperbolicTwoKP.lean}: {\small\texttt{CurvedKP.Planes.Hyperbolic.hyperbolic\_two\_kneser\_poulsen}}.
+\end{itemize}
+A fresh replay from source confirms that every audited public theorem depends exclusively on Lean's three standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, with no \texttt{sorry} and no custom axioms.
+
+\paragraph{Author contributions and use of AI.}
+Peiwei Wu and Qian Peng selected the unrestricted two-dimensional endpoint problem, discussed the scope of the results and reviewed parts of the mathematical argument and exposition. Codex assisted with deriving the comparison identities, checking the literature, writing and replaying the Lean proofs, and drafting the manuscript. Google Gemini assisted with revision, figures and typesetting.
+
+\begin{thebibliography}{10}
+
+\bibitem{abpr}
+A.~Arman, A.~Bondarenko, A.~Prymak and D.~Radchenko,
+\emph{The Kneser--Poulsen conjecture for $d+5$ balls and uniform contractions},
+\href{https://arxiv.org/abs/2611.41086}{arXiv:2611.41086} (2026).
+
+\bibitem{bc2002}
+K.~Bezdek and R.~Connelly,
+\emph{Pushing disks apart -- the Kneser--Poulsen conjecture in the plane},
+J.~Reine Angew.\ Math.\ \textbf{553} (2002), 221--236.
+\href{https://doi.org/10.1515/crll.2002.101}{doi:10.1515/crll.2002.101}.
+
+\bibitem{bc2004}
+K.~Bezdek and R.~Connelly,
+\emph{The Kneser--Poulsen conjecture for spherical polytopes},
+Discrete Comput.\ Geom.\ \textbf{32} (2004), 101--106.
+\href{https://doi.org/10.1007/s00454-004-0831-1}{doi:10.1007/s00454-004-0831-1}.
+
+\bibitem{cs2006}
+B.~Csik\'os,
+\emph{A Schl\"afli-type formula for polytopes with curved faces and its application to the Kneser--Poulsen conjecture},
+Monatsh.\ Math.\ \textbf{147} (2006), no.~4, 273--292.
+\href{https://doi.org/10.1007/s00605-005-0363-7}{doi:10.1007/s00605-005-0363-7}.
+
+\bibitem{ch2018}
+B.~Csik\'os and M.~Horv\'ath,
+\emph{Two Kneser--Poulsen-type inequalities in planes of constant curvature},
+Acta Math.\ Hungar.\ \textbf{155} (2018), no.~1, 158--174.
+\href{https://doi.org/10.1007/s10474-018-0820-0}{doi:10.1007/s10474-018-0820-0}.
+
+\bibitem{gorb2018}
+I.~Gorbovickis,
+\emph{The central set and its application to the Kneser--Poulsen conjecture},
+Discrete Comput.\ Geom.\ \textbf{59} (2018), no.~4, 784--801.
+\href{https://doi.org/10.1007/s00454-018-9974-3}{doi:10.1007/s00454-018-9974-3}.
+
+\bibitem{kneser1955}
+M.~Kneser,
+\emph{Einige Bemerkungen \"uber das Minkowskische Fl\"achenma\ss{}},
+Arch.\ Math.\ \textbf{6} (1955), 382--390.
+\href{https://doi.org/10.1007/BF01900510}{doi:10.1007/BF01900510}.
+
+\bibitem{poulsen1954}
+E.~T.~Poulsen,
+\emph{Problem 10},
+Math.\ Scand.\ \textbf{2} (1954), 346.
+
+\bibitem{wp2026}
+P.~Wu and Q.~Peng,
+\emph{The Kneser--Poulsen volume inequalities for $d+4$ balls},
+preprint (2026),
+\href{https://doi.org/10.5281/zenodo.24623358}{doi:10.5281/zenodo.24623358}.
+
+\bibitem{wpsphere}
+P.~Wu and Q.~Peng,
+\emph{The Kneser--Poulsen inequalities for $d+4$ spherical caps},
+preprint (2026),
+\href{https://doi.org/10.5281/zenodo.24765497}{doi:10.5281/zenodo.24765497}.
+
+\end{thebibliography}
+
+\end{document}
