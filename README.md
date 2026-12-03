@@ -4,7 +4,9 @@ Peiwei Wu and Qian Peng.
 
 **Cite this paper**
 
-Wu, P., & Peng, Q. (2026). *The Kneser–Poulsen inequalities on the sphere and the hyperbolic plane* (Version 1.0.0) [Preprint]. Zenodo. [https://doi.org/10.5281/zenodo.24766250](https://doi.org/10.5281/zenodo.24766250)
+Wu, P., & Peng, Q. (2026). *The Kneser–Poulsen inequalities on the sphere and the hyperbolic plane* (Version 2.0.0) [Preprint]. Zenodo. [https://doi.org/10.5281/zenodo.24789090](https://doi.org/10.5281/zenodo.24789090)
+
+[First archived version](https://doi.org/10.5281/zenodo.24766250)
 
 [Manuscript (PDF)](paper.pdf) · [TeX source](paper.tex) · [Proof replay instructions](proof/REPLAY.md)
 

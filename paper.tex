@@ -34,7 +34,7 @@
 
 \title{\textbf{The Kneser--Poulsen inequalities on the sphere\\ and the hyperbolic plane}}
 \author{Peiwei Wu \qquad Qian Peng\thanks{Corresponding author. E-mail: \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
-\date{3 December 2026}
+\date{4 December 2026}
 
 \begin{document}
 \maketitle
@@ -52,9 +52,11 @@ For any finite family of closed geodesic disks on the unit two-sphere or in the 
 
 Poulsen \cite{poulsen1954} and Kneser \cite{kneser1955} independently conjectured that if a finite collection of congruent balls in Euclidean space $\R^d$ is rearranged so that no pairwise distance between centers decreases, then the volume of their union cannot decrease. In its general constant-curvature formulation, one considers any finite labeled family of closed geodesic balls with individually fixed radii in a simply connected space form $M$, and asks whether every pairwise expansion of the centers weakly increases the volume of the union and weakly decreases the volume of the common intersection.
 
-In the Euclidean plane $\R^2$, Bezdek and Connelly \cite{bc2002} settled both inequalities for all finite families and arbitrary radii by lifting the discrete rearrangement to a continuous expansive motion in $\R^4$ and invoking Csik\'os's Schl\"afli-type derivative formula. In Euclidean dimensions $d \ge 3$, the conjecture remains open in general. For results on configurations with few balls, see \cite{abpr,wp2026}. On the unit sphere $\mathbb{S}^d$, Bezdek and Connelly \cite{bc2004} established both inequalities for arbitrary finite collections of hemispheres ($r_i = \pi/2$), and Csik\'os \cite{cs2006} derived curved Schl\"afli-type variation formulas whenever a continuous expansive motion exists in constant curvature.
+Bezdek and Connelly \cite{bc2002} proved both inequalities in the Euclidean plane by lifting an expansion to a motion in $\R^4$ and applying Csik\'os's Euclidean volume variation formula \cite{cs98}. In dimension $d\ge3$ the general Euclidean problem remains open. Gromov \cite{grom} proved the intersection inequality for at most $d+1$ balls, and Bezdek and Connelly \cite[Cor.~4]{bc2002} proved both comparisons for at most $d+3$. Gorbovickis treated large radii \cite{gor13} and configurations with few local intersections \cite{gor14}. Subsequent bounds for arbitrary radii are $d+4$ \cite{wp2026} and $d+5$ \cite{abpr}. See \cite{bl19,bln26} for the broader Euclidean theory.
 
-For the two curved constant-curvature planes, namely the unit two-sphere $\Sph$ and the hyperbolic plane $\Hyp$ of constant curvature $-1$, substantial partial results were obtained in 2018. Using central sets of Riemannian subsets, Gorbovickis \cite[Thm.~1.2]{gorb2018} proved the union inequality on both $\Sph$ and $\Hyp$ under the topological assumption that the interior of the union at the start of a contraction (that is, at the expanded configuration) is simply connected; on $\Sph$, his corollaries \cite[Cors.~1.3--1.4]{gorb2018} also cover connected initial intersections, arbitrary intersections when all radii satisfy $r_i \le \pi/2$, and arbitrary unions when all radii satisfy $r_i \ge \pi/2$. Independently, Csik\'os and Horv\'ath \cite[Thm.~3.1]{ch2018} established the full intersection inequality in $\Hyp$ for arbitrary finite families and arbitrary radii. The unrestricted union inequality in $\Hyp$ (allowing unions with holes) and the full spherical inequalities for arbitrary unions and mixed radii remained open.
+On the sphere, Bezdek and Connelly \cite{bc2004} proved both inequalities for any number of hemispheres. Csik\'os obtained variation formulas for ball configurations in space forms \cite{cs01} and a comparison theorem when a piecewise analytic monotone motion exists in two additional dimensions \cite[Thm.~6]{cs2006}.
+
+For the two curved constant-curvature planes, namely the unit two-sphere $\Sph$ and the hyperbolic plane $\Hyp$ of constant curvature $-1$, substantial partial results were obtained in 2018. Using central sets of Riemannian subsets, Gorbovickis \cite[Thm.~1.2]{gorb2018} proved the union inequality on both $\Sph$ and $\Hyp$ under the topological assumption that the interior of the union at the start of a contraction (that is, at the expanded configuration) is simply connected; on $\Sph$, his corollaries \cite[Cors.~1.3--1.4]{gorb2018} also cover connected initial intersections, arbitrary intersections when all radii satisfy $r_i \le \pi/2$, and arbitrary unions when all radii satisfy $r_i \ge \pi/2$. Adapting Gorbovickis's central-set method, Csik\'os and Horv\'ath \cite[Thm.~3.1]{ch2018} established the full intersection inequality in $\Hyp$ for arbitrary finite families and arbitrary radii. The unrestricted union inequality in $\Hyp$ (allowing unions with holes) and the full spherical inequalities for arbitrary unions and mixed radii remained open.
 
 Our companion spherical theorem \cite{wpsphere} applies in every dimension $d\ge1$ to at most $d+4$ caps, hence to at most six disks on $\Sph$. Here the dimension is fixed and the number of disks is unrestricted. We settle the full Kneser--Poulsen conjecture on both $\Sph$ and $\Hyp$ without any restriction on cardinality, radii, or topology. Let $M$ denote either $\Sph$ or $\Hyp$, equipped with its geodesic distance $d$ and canonical intrinsic area measure $A$, and write
 \[
@@ -154,7 +156,11 @@ $\Hyp$ intersection & Csik\'os--Horv\'ath \cite[Thm.~3.1]{ch2018}: arbitrary fin
 
 \begin{remark}[Why the two-dimensional transforms have a sign]\label{rem:archimedes}
 On $\Sph$, the height $p\cdot x$ sends normalized surface area to the uniform probability distribution on $[-1,1]$. On $\Hyp$, the height $[p,x]=\cosh d(p,x)$ sends area to $2\pi$ times Lebesgue measure on $[1,\infty)$. Their exponential transforms are the elementary functions $f$ and $2\pi g$ in Figure~\ref{fig:overview}. The function $f$ increases with the squared frequency, whereas $g$ decreases. Accordingly, the positive kernels represent $(f(u)-f(v))/(u^2-v^2)$ on the sphere and $(g(u)-g(v))/(v^2-u^2)$ in the hyperbolic plane, for distinct positive $u,v$. Each kernel factors under an integral into transforms at rescaled frequencies. Integrating over two copies of the space realizes that product and gives the endpoint comparisons in Propositions~\ref{prop:s-poly} and~\ref{prop:h-poly}.
+
+The spherical kernel in \eqref{eq:s-kernel} singles out dimension two even at second order. For $X$ uniform on $\mathbb S^d$ let $f_d(u)=\E e^{uX_1}$. In Bessel notation this is $\Gamma(\nu+1)(2/u)^\nu I_\nu(u)$ for $u>0$, with $\nu=(d-1)/2$. Isotropy gives $\E X_1^2=1/(d+1)$. Thus at $v=0$ the coefficient of $u^2$ on the left of \eqref{eq:s-kernel} with $f_d$ in place of $f$ is $1/[2(d+1)]$, whereas on the right it is $\int_0^1t(1-t)\,dt=1/6$. The same product kernel can therefore hold only for $d=2$.
 \end{remark}
+
+The use of signed mixed derivatives has a Gaussian analogue in the comparison inequalities of Slepian \cite{slep} and Kahane \cite{kah}. Bezdek and Connelly \cite{bc08} used a Gaussian comparison for weighted Kneser--Poulsen inequalities. Here the divided differences of intrinsic area transforms supply the comparison kernels.
 
 The remainder of the paper is organized as follows. Section~2 collects the elementary properties of the binomial threshold polynomials used in both geometries. Section~3 proves Theorem~\ref{thm:main} on $\Sph$, and Section~4 proves both inequalities on $\Hyp$. Section~5 describes the coordinate normalizations and the companion Lean~4 formal verification.
 
@@ -464,10 +470,12 @@ The companion formalization consists of 18 local Lean modules with 48 audited pu
 \end{itemize}
 A fresh replay from source confirms that every audited public theorem depends exclusively on Lean's three standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}, with no \texttt{sorry} and no custom axioms.
 
+The TeX source and Lean proofs are archived at \href{https://doi.org/10.5281/zenodo.24789090}{doi:10.5281/zenodo.24789090}.
+
 \paragraph{Author contributions and use of AI.}
 Peiwei Wu and Qian Peng selected the unrestricted two-dimensional endpoint problem, discussed the scope of the results and reviewed parts of the mathematical argument and exposition. Codex assisted with deriving the comparison identities, checking the literature, writing and replaying the Lean proofs, and drafting the manuscript. Google Gemini assisted with revision, figures and typesetting.
 
-\begin{thebibliography}{10}
+\begin{thebibliography}{99}
 
 \bibitem{abpr}
 A.~Arman, A.~Bondarenko, A.~Prymak and D.~Radchenko,
@@ -486,6 +494,21 @@ K.~Bezdek and R.~Connelly,
 Discrete Comput.\ Geom.\ \textbf{32} (2004), 101--106.
 \href{https://doi.org/10.1007/s00454-004-0831-1}{doi:10.1007/s00454-004-0831-1}.
 
+\bibitem{bc08}
+K.~Bezdek and R.~Connelly, \emph{On the weighted Kneser--Poulsen conjecture}, Period.\ Math.\ Hungar.\ \textbf{57} (2008), 121--129. \href{https://doi.org/10.1007/s10998-008-8121-4}{doi:10.1007/s10998-008-8121-4}.
+
+\bibitem{bl19}
+K.~Bezdek and Z.~L\'angi, \emph{Volumetric Discrete Geometry}, Chapman and Hall/CRC, 2019. \href{https://doi.org/10.1201/9780429274572}{doi:10.1201/9780429274572}.
+
+\bibitem{bln26}
+K.~Bezdek, Z.~L\'angi and M.~Nasz\'odi, \emph{Selected topics from the theory of intersections of balls}, Discrete Appl.\ Math.\ \textbf{382} (2026), 60--82. \href{https://doi.org/10.1016/j.dam.2025.11.040}{doi:10.1016/j.dam.2025.11.040}.
+
+\bibitem{cs98}
+B.~Csik\'os, \emph{On the volume of the union of balls}, Discrete Comput.\ Geom.\ \textbf{20} (1998), 449--461. \href{https://doi.org/10.1007/PL00009395}{doi:10.1007/PL00009395}.
+
+\bibitem{cs01}
+B.~Csik\'os, \emph{On the volume of flowers in space forms}, Geom.\ Dedicata \textbf{86} (2001), 59--79. \href{https://doi.org/10.1023/A:1011983123985}{doi:10.1023/A:1011983123985}.
+
 \bibitem{cs2006}
 B.~Csik\'os,
 \emph{A Schl\"afli-type formula for polytopes with curved faces and its application to the Kneser--Poulsen conjecture},
@@ -498,11 +521,23 @@ B.~Csik\'os and M.~Horv\'ath,
 Acta Math.\ Hungar.\ \textbf{155} (2018), no.~1, 158--174.
 \href{https://doi.org/10.1007/s10474-018-0820-0}{doi:10.1007/s10474-018-0820-0}.
 
+\bibitem{gor13}
+I.~Gorbovickis, \emph{Strict Kneser--Poulsen conjecture for large radii}, Geom.\ Dedicata \textbf{162} (2013), 95--107. \href{https://doi.org/10.1007/s10711-012-9718-0}{doi:10.1007/s10711-012-9718-0}.
+
+\bibitem{gor14}
+I.~Gorbovickis, \emph{Kneser--Poulsen conjecture for a small number of intersections}, Contrib.\ Discrete Math.\ \textbf{9} (2014), no.~1, 1--10. \href{https://doi.org/10.55016/ojs/cdm.v9i1.62082}{doi:10.55016/ojs/cdm.v9i1.62082}.
+
 \bibitem{gorb2018}
 I.~Gorbovickis,
 \emph{The central set and its application to the Kneser--Poulsen conjecture},
 Discrete Comput.\ Geom.\ \textbf{59} (2018), no.~4, 784--801.
 \href{https://doi.org/10.1007/s00454-018-9974-3}{doi:10.1007/s00454-018-9974-3}.
+
+\bibitem{grom}
+M.~Gromov, \emph{Monotonicity of the volume of intersection of balls}, in \emph{Geometrical Aspects of Functional Analysis} (Israel Seminar, 1985--86), Lecture Notes in Math., vol.~1267, Springer, 1987, 1--4.
+
+\bibitem{kah}
+J.-P.~Kahane, \emph{Sur le chaos multiplicatif}, Ann.\ Sci.\ Math.\ Qu\'ebec \textbf{9} (1985), 105--150.
 
 \bibitem{kneser1955}
 M.~Kneser,
@@ -515,17 +550,17 @@ E.~T.~Poulsen,
 \emph{Problem 10},
 Math.\ Scand.\ \textbf{2} (1954), 346.
 
+\bibitem{slep}
+D.~Slepian, \emph{The one-sided barrier problem for Gaussian noise}, Bell System Tech.\ J.\ \textbf{41} (1962), 463--501. \href{https://doi.org/10.1002/j.1538-7305.1962.tb02419.x}{doi:10.1002/j.1538-7305.1962.tb02419.x}.
+
 \bibitem{wp2026}
-P.~Wu and Q.~Peng,
-\emph{The Kneser--Poulsen volume inequalities for $d+4$ balls},
-preprint (2026),
-\href{https://doi.org/10.5281/zenodo.24623358}{doi:10.5281/zenodo.24623358}.
+P.~Wu and Q.~Peng, \emph{The Kneser--Poulsen volume inequalities for $d+4$ balls}, \href{https://arxiv.org/abs/2612.00056}{arXiv:2612.00056} (2026). Revised manuscript, version~2, \href{https://doi.org/10.5281/zenodo.24788523}{doi:10.5281/zenodo.24788523}.
 
 \bibitem{wpsphere}
 P.~Wu and Q.~Peng,
 \emph{The Kneser--Poulsen inequalities for $d+4$ spherical caps},
 preprint (2026),
-\href{https://doi.org/10.5281/zenodo.24765497}{doi:10.5281/zenodo.24765497}.
+\href{https://doi.org/10.5281/zenodo.24789091}{doi:10.5281/zenodo.24789091}.
 
 \end{thebibliography}
 
